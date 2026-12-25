@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "999648064361",
+    "project_id": "voucher-calculator-f0d92",
+    "storage_bucket": "voucher-calculator-f0d92.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:999648064361:android:553ffc36f82a6a4db083f8",
+        "android_client_info": {
+          "package_name": "com.vouchercalculator.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "999648064361-lhqvucjbagdi5hgtb5lg4a8775281cq6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAt1ikzixN2HIkgnoaIyHWs_FbobrylwDs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "999648064361-lhqvucjbagdi5hgtb5lg4a8775281cq6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
