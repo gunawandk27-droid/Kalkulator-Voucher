@@ -4,7 +4,7 @@
   "private": true,
   "description": "Voucher Calculator Android app",
   "scripts": {
-    "build": "vite build --root www --outDir ../dist",
+    "build": "vite build www --outDir ../dist",
     "cap:sync": "cap sync android",
     "cap:open": "cap open android"
   },
