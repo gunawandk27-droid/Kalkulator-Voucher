@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>Kalkulator Voucher</title>
+<style>
+:root{--ink:#123b43;--muted:#688087;--teal:#0f766e;--mint:#dff7f1;--sky:#e8f5ff;--line:#dce9e8;--bg:#f4fbfa;--white:#fff;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#effcf8,#f2f8ff);font-family:Arial,Helvetica,sans-serif;color:var(--ink);padding:18px 14px 32px}
+.app{max-width:760px;margin:auto}.top{display:flex;align-items:center;gap:12px;margin:5px 2px 18px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#0f766e,#38bdf8);display:grid;place-items:center;color:white;font-size:24px;font-weight:bold;box-shadow:0 6px 16px #0f766e33}.top h1{font-size:21px;margin:0 0 4px}.top p{margin:0;color:var(--muted);font-size:13px}
+.card{background:#ffffffed;border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:14px;box-shadow:0 8px 24px #164e6310}
+h2{font-size:16px;margin:0 0 14px}.field{margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:7px;letter-spacing:.3px}
+select,input{width:100%;border:1px solid #cbdedb;border-radius:12px;padding:13px 12px;font-size:16px;background:white;color:var(--ink);outline:none;min-height:48px}
+select:focus,input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #0f766e18}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.pricebox{background:var(--mint);border-radius:13px;padding:12px}.pricebox span,.changebox span{font-size:11px;color:#47716c;font-weight:700;display:block;margin-bottom:5px}.pricebox strong{font-size:19px}
+.changebox{background:var(--sky);border-radius:13px;padding:12px}.changebox strong{font-size:21px;color:#075985}.short{margin-top:10px;font-size:12px;color:var(--muted);min-height:16px}
+button{border:0;border-radius:12px;padding:13px 15px;font-size:14px;font-weight:700;cursor:pointer}
+.primary{width:100%;background:var(--teal);color:white;margin-top:13px;min-height:48px}.primary:active{transform:scale(.99)}
+.tabs{display:flex;gap:8px;margin:14px 0}.tab{flex:1;background:#e6f2f0;color:var(--teal)}.tab.active{background:var(--teal);color:white}
+.hidden{display:none!important}.history-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.history-head h2{margin:0}.count{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:8px;margin:13px 0;flex-wrap:wrap}.secondary{background:#e8f5f2;color:var(--teal);flex:1}.toggle-history{background:#e8f5f2;color:var(--teal);padding:10px 13px;font-size:12px}.history-controls{display:flex;gap:8px;align-items:center}.historylist{display:block}.historylist .item{margin-top:9px}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:9px;background:white}.itemtop{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-bottom:7px}.itemname{font-weight:700;font-size:14px;margin-bottom:8px}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.numbers div{background:#f4f9f8;border-radius:9px;padding:8px}.numbers small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.numbers b{font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:25px 8px;font-size:13px}.note{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 2px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#123b43;color:white;padding:11px 16px;border-radius:30px;font-size:13px;box-shadow:0 5px 20px #0002;opacity:0;pointer-events:none;transition:.2s;max-width:90%;text-align:center}.toast.show{opacity:1}
+@media(min-width:600px){body{padding:28px}.card{padding:21px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top"><div class="logo">V</div><div><h1>Kalkulator Voucher</h1><p>Hitung kembalian & simpan histori transaksi</p></div></header>
+ <section class="card">
+  <h2>Transaksi baru</h2>
+  <div class="field"><label for="searchVoucher">CARI VOUCHER</label><input id="searchVoucher" type="search" placeholder="Ketik nama voucher, provider, atau kuota..."></div>
+  <div class="field"><label for="voucher">PILIH VOUCHER</label><select id="voucher"><option value="">-- Pilih voucher --</option></select></div>
+  <div class="grid">
+   <div class="pricebox"><span>HARGA VOUCHER</span><strong id="price">Rp0</strong></div>
+   <div class="changebox"><span>KEMBALIAN</span><strong id="change">Rp0</strong></div>
+  </div>
+  <div class="field" style="margin-top:14px;margin-bottom:0"><label for="cash">UANG PEMBELI</label><input id="cash" type="number" inputmode="numeric" min="0" step="1000" placeholder="Contoh: 50000"></div>
+  <div class="short" id="status">Pilih voucher lalu masukkan uang pembeli.</div>
+  <button class="primary" id="save">Simpan transaksi</button>
+  <p class="note">Setelah disimpan, kolom uang pembeli akan kosong kembali. Histori tetap tersimpan di perangkat ini meskipun transaksi baru dimulai.</p>
+ </section>
+ <div class="tabs"><button class="tab active" id="tabHistory">Histori</button><button class="tab" id="tabPrices">Daftar harga</button></div>
+ <section class="card" id="historyPanel">
+  <div class="history-head"><h2>Histori transaksi</h2><span class="count" id="count">0 transaksi</span></div>
+  <div class="actions">
+   <button class="secondary" id="export">Unduh CSV</button>
+   <button class="toggle-history" id="toggleHistoryVisibility">Sembunyikan</button>
+  </div>
+  <div id="historyArea">
+   <div id="history" class="historylist"><div class="empty">Belum ada transaksi.</div></div>
+   <div class="actions"><button class="secondary hidden" id="showAllHistory">Lihat semua histori</button></div>
+  </div>
+ </section>
+ <section class="card hidden" id="pricePanel">
+  <h2>Daftar harga voucher</h2>
+  <div class="field"><label for="manageSearch">CARI DI DAFTAR VOUCHER</label><input id="manageSearch" type="search" placeholder="Cari nama voucher..."></div>
+  <div id="prices"></div>
+  <div style="border-top:1px solid var(--line);margin-top:16px;padding-top:16px">
+   <h2>Tambahkan voucher</h2>
+   <div class="field"><label for="newVoucherName">NAMA VOUCHER</label><input id="newVoucherName" type="text" placeholder="Contoh: Axis 5GB / 7 Hari"></div>
+   <div class="field"><label for="newVoucherPrice">HARGA VOUCHER (RP)</label><input id="newVoucherPrice" type="number" inputmode="numeric" min="1" step="500" placeholder="Contoh: 12000"></div>
+   <button class="primary" id="addVoucher" type="button">Tambahkan voucher</button>
+   <p class="note">Voucher tambahan disimpan di HP ini dan langsung tersedia di pencarian serta pilihan transaksi.</p>
+  </div>
+ </section>
+ <p class="note">Penyimpanan histori menggunakan penyimpanan lokal browser (localStorage). Jangan hapus data situs/browser jika ingin mempertahankan histori. Ekspor CSV secara berkala sebagai cadangan.</p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const DEFAULT_PRODUCTS = [{"name": "Tri 10GB / 5 Hari", "price": 25000}, {"name": "Tri 10GB / 7 Hari", "price": 27000}, {"name": "Tri 11GB / 3 Hari", "price": 20000}, {"name": "Tri AON 5GB", "price": 33000}, {"name": "Tri 3GB", "price": 25000}, {"name": "Tri 10GB / 2 Hari", "price": 17000}, {"name": "Tri 7GB / 5 Hari", "price": 21000}, {"name": "Tri 8GB / 28 Hari", "price": 37000}, {"name": "Tri 7GB / 1 Hari", "price": 11000}, {"name": "Tri 5GB / 28 Hari", "price": 17000}, {"name": "Telkomsel 7GB / 2 Hari", "price": 15000}, {"name": "Telkomsel 7GB / 5 Hari", "price": 19000}, {"name": "Telkomsel 7GB / 30 Hari", "price": 40000}, {"name": "Telkomsel 10GB", "price": 50000}, {"name": "Telkomsel 3GB / 24 Jam", "price": 33000}, {"name": "by.U 8GB", "price": 16000}, {"name": "Indosat 13GB / 7 Hari", "price": 29000}, {"name": "Indosat 3GB", "price": 20000}, {"name": "Indosat 4GB", "price": 17000}, {"name": "Indosat 10GB", "price": 22000}, {"name": "Indosat 5GB", "price": 10000}, {"name": "Indosat 3GB (Kartu Perdana)", "price": 25000}, {"name": "XL 7GB / 30 Hari", "price": 32000}, {"name": "Smartfren 7GB", "price": 34000}, {"name": "Smartfren 7,5GB / 14 Hari", "price": 28000}, {"name": "Smartfren 6GB / 2 Hari", "price": 13000}, {"name": "Smartfren 10GB / 24 Jam", "price": 11000}, {"name": "Smartfren 2GB", "price": 16000}, {"name": "Smartfren 14GB / 28 Hari", "price": 26000}];
+const PRODUCTS_KEY='voucher_kalkulator_products_v1';
+let customProducts=[];
+try{customProducts=JSON.parse(localStorage.getItem(PRODUCTS_KEY)||'[]');if(!Array.isArray(customProducts))customProducts=[]}catch(e){customProducts=[]}
+let PRODUCTS=[...DEFAULT_PRODUCTS,...customProducts];
+const KEY='voucher_kalkulator_history_v1';
+const $=id=>document.getElementById(id);
+const money=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+let historyData=[];
+let showAllHistory=false;
+let historyVisible=true;
+try{historyData=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(historyData))historyData=[]}catch(e){historyData=[]}
+function renderVoucherOptions(query=''){
+ const q=query.trim().toLowerCase();
+ const current=$('voucher').value;
+ $('voucher').innerHTML='<option value="">-- Pilih voucher --</option>';
+ PRODUCTS.forEach((p,i)=>{
+  if(q && !p.name.toLowerCase().includes(q)) return;
+  const o=document.createElement('option');o.value=String(i);o.textContent=p.name+' — '+money(p.price);$('voucher').appendChild(o);
+ });
+ if(current!=='' && [...$('voucher').options].some(o=>o.value===current)) $('voucher').value=current;
+}
+function selected(){const i=$('voucher').value;return i===''?null:PRODUCTS[Number(i)]}
+$('searchVoucher').addEventListener('input',()=>renderVoucherOptions($('searchVoucher').value));
+function update(){
+ const p=selected(), raw=$('cash').value, cash=raw===''?null:Number(raw);
+ $('price').textContent=p?money(p.price):'Rp0';
+ if(p&&cash!==null&&Number.isFinite(cash)){$('change').textContent=money(cash-p.price);$('status').textContent=cash<p.price?'Uang pembeli masih kurang '+money(p.price-cash):'Siap disimpan ke histori.'}
+ else{$('change').textContent='Rp0';$('status').textContent=p?'Masukkan uang pembeli.':'Pilih voucher lalu masukkan uang pembeli.'}
+}
+$('voucher').addEventListener('change',update);$('cash').addEventListener('input',update);
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function saveTransaction(){
+ const p=selected(), raw=$('cash').value, cash=raw===''?NaN:Number(raw);
+ if(!p){toast('Pilih voucher terlebih dahulu.');return}
+ if(!Number.isFinite(cash)||cash<=0){toast('Masukkan uang pembeli yang benar.');return}
+ if(cash<p.price){toast('Uang pembeli masih kurang.');return}
+ const entry={id:Date.now()+'_'+Math.random().toString(36).slice(2,7),time:new Date().toISOString(),voucher:p.name,price:p.price,cash:cash,change:cash-p.price};
+ historyData.unshift(entry);
+ try{localStorage.setItem(KEY,JSON.stringify(historyData))}catch(e){toast('Penyimpanan penuh. Ekspor histori dulu.');return}
+ $('cash').value='';update();renderHistory();toast('Transaksi tersimpan di histori.');
+}
+$('save').addEventListener('click',saveTransaction);
+function renderHistory(){
+ $('count').textContent=historyData.length+' transaksi';
+ const visibleItems=showAllHistory?historyData:historyData.slice(0,2);
+ if(!historyData.length){$('history').innerHTML='<div class="empty">Belum ada transaksi.</div>'}
+ else{
+  $('history').innerHTML=visibleItems.map(x=>{
+   const d=new Date(x.time);const date=d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+   return `<article class="item"><div class="itemtop"><span>${date}</span><span>Transaksi</span></div><div class="itemname">${escapeHtml(x.voucher)}</div><div class="numbers"><div><small>HARGA</small><b>${money(x.price)}</b></div><div><small>UANG</small><b>${money(x.cash)}</b></div><div><small>KEMBALIAN</small><b>${money(x.change)}</b></div></div></article>`
+  }).join('');
+ }
+ const more=historyData.length>2;
+ $('showAllHistory').classList.toggle('hidden',!more || !historyVisible);
+ $('showAllHistory').textContent=showAllHistory?'Tampilkan 2 terbaru':'Lihat semua histori ('+historyData.length+')';
+ $('historyArea').classList.toggle('hidden',!historyVisible);
+ $('toggleHistoryVisibility').textContent=historyVisible?'Sembunyikan':'Tampilkan histori';
+}
+$('showAllHistory').addEventListener('click',()=>{
+ showAllHistory=!showAllHistory;
+ renderHistory();
+});
+$('toggleHistoryVisibility').addEventListener('click',()=>{
+ historyVisible=!historyVisible;
+ renderHistory();
+});
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('export').addEventListener('click',()=>{
+ if(!historyData.length){toast('Belum ada histori untuk diunduh.');return}
+ const rows=[['Waktu','Voucher','Harga','Uang Pembeli','Kembalian'],...historyData.map(x=>[new Date(x.time).toLocaleString('id-ID'),x.voucher,x.price,x.cash,x.change])];
+ const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='Histori_Voucher.csv';a.click();URL.revokeObjectURL(url);toast('File histori diunduh.');
+});
+
+$('tabHistory').addEventListener('click',()=>showTab('history'));
+$('tabPrices').addEventListener('click',()=>showTab('prices'));
+function showTab(which){const h=which==='history';$('historyPanel').classList.toggle('hidden',!h);$('pricePanel').classList.toggle('hidden',h);$('tabHistory').classList.toggle('active',h);$('tabPrices').classList.toggle('active',!h)}
+function renderPrices(){
+ const q=$('manageSearch').value.trim().toLowerCase();
+ const found=PRODUCTS.filter(p=>p.name.toLowerCase().includes(q));
+ $('prices').innerHTML=found.length?found.map(p=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #dce9e8;font-size:13px"><span>${escapeHtml(p.name)}</span><b>${money(p.price)}</b></div>`).join(''):'<div class="empty">Voucher tidak ditemukan.</div>';
+}
+$('manageSearch').addEventListener('input',renderPrices);
+$('addVoucher').addEventListener('click',()=>{
+ const name=$('newVoucherName').value.trim();
+ const price=Number($('newVoucherPrice').value);
+ if(!name){toast('Masukkan nama voucher.');return}
+ if(!Number.isFinite(price)||price<=0){toast('Masukkan harga voucher yang benar.');return}
+ if(PRODUCTS.some(p=>p.name.toLowerCase()===name.toLowerCase())){toast('Nama voucher sudah ada.');return}
+ customProducts.push({name,price});
+ try{localStorage.setItem(PRODUCTS_KEY,JSON.stringify(customProducts))}
+ catch(e){customProducts.pop();toast('Penyimpanan penuh.');return}
+ PRODUCTS=[...DEFAULT_PRODUCTS,...customProducts];
+ renderVoucherOptions($('searchVoucher').value);
+ renderPrices();
+ $('newVoucherName').value='';$('newVoucherPrice').value='';
+ toast('Voucher berhasil ditambahkan.');
+});
+renderVoucherOptions();
+renderPrices();
+renderHistory();update();
+</script>
+</body>
+</html>
