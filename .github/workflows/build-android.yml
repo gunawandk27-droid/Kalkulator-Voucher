@@ -23,6 +23,8 @@ jobs:
 
       - run: npm install
 
+      - run: npm run build
+
       - run: npx cap add android
 
       - name: Setup Firebase
