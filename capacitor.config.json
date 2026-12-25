@@ -1,7 +1,7 @@
 {
   "appId": "com.vouchercalculator.app",
   "appName": "Voucher Calculator",
-  "webDir": "www",
+  "webDir": "dist"
   "bundledWebRuntime": false,
   "plugins": {
     "FirebaseAuthentication": {
