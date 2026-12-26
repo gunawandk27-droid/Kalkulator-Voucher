@@ -80,7 +80,8 @@ try{customProducts=JSON.parse(localStorage.getItem(PRODUCTS_KEY)||'[]');if(!Arra
 function buildProducts(){
  const customNames=customProducts.map(p=>p.name.toLowerCase());
  return [...DEFAULT_PRODUCTS.filter(p=>!customNames.includes(p.name.toLowerCase())),...customProducts]
-  .filter(p=>!deletedProducts.includes(p.name));
+  .filter(p=>!deletedProducts.includes(p.name))
+  .sort((a,b)=>a.name.localeCompare(b.name,'id',{sensitivity:'base'}));
 }
 let PRODUCTS=buildProducts();
 const KEY='voucher_kalkulator_history_v1';
